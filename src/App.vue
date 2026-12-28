@@ -1,18 +1,22 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import Header from '@/components/layout/Header.vue'
 import Footer from '@/components/layout/Footer.vue'
+import CartDrawer from '@/components/cart/CartDrawer.vue'
+
+const isCartOpen = ref(false)
 </script>
 
 <template>
-  <div class="app">
-    <Header />
+  <Header @open-cart="isCartOpen = true" />
 
-    <main class="app__main">
-      <RouterView />
-    </main>
+  <main>
+    <RouterView />
+  </main>
 
-    <Footer />
-  </div>
+  <Footer />
+
+  <CartDrawer :open="isCartOpen" @close="isCartOpen = false" />
 </template>
 
 <style>

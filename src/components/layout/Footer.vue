@@ -40,7 +40,7 @@
 .footer {
   border-top: 2px solid #202020;
   background-color: #202020;
-  color: #fffdf8;
+  color: var(--nb-bg);
 }
 
 .footer__container {
@@ -58,7 +58,7 @@
 
 .footer__brand-name {
   display: inline-block;
-  color: #f5c84c;
+  color: var(--nb-primary);
   font-size: 1.5rem;
   font-weight: 900;
   letter-spacing: -0.04em;
@@ -82,7 +82,7 @@
 
 .footer__navigation-title {
   margin-bottom: 4px;
-  color: #8edbd5;
+  color: var(--nb-accent);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -90,17 +90,17 @@
 }
 
 .footer__link {
-  color: #fffdf8;
+  color: var(--nb-bg);
   font-size: 0.875rem;
   text-decoration: none;
 }
 
 .footer__link:hover {
-  color: #f5c84c;
+  color: var(--nb-primary);
 }
 
 .footer__link:focus-visible {
-  outline: 2px solid #f5c84c;
+  outline: 2px solid var(--nb-primary);
   outline-offset: 4px;
 }
 

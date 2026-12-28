@@ -1,5 +1,13 @@
 <!-- eslint-disable vue/multi-word-component-names -->
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { useCartStore } from '@/stores/cart'
+
+const cartStore = useCartStore()
+
+const emit = defineEmits<{
+  'open-cart': []
+}>()
+</script>
 
 <template>
   <header class="header">
@@ -15,10 +23,19 @@
 
         <RouterLink to="/#produtos" class="header__link"> Produtos </RouterLink>
 
-        <RouterLink to="/checkout" class="header__cart">
+        <button
+          type="button"
+          class="header__cart"
+          :aria-label="`Abrir carrinho. ${cartStore.totalItems} itens`"
+          @click="emit('open-cart')"
+        >
           <span aria-hidden="true">↗</span>
           Carrinho
-        </RouterLink>
+
+          <span class="header__cart-count">
+            {{ cartStore.totalItems }}
+          </span>
+        </button>
       </nav>
     </div>
   </header>
@@ -29,7 +46,7 @@
   position: relative;
   z-index: 10;
   border-bottom: 2px solid #202020;
-  background-color: #fffdf8;
+  background-color: var(--nb-bg);
 }
 
 .header__container {
@@ -56,7 +73,7 @@
   height: 40px;
   place-items: center;
   border: 2px solid #202020;
-  background-color: #f5c84c;
+  background-color: var(--nb-primary);
   box-shadow: 3px 3px 0 #202020;
   font-size: 1.2rem;
   font-weight: 900;
@@ -69,7 +86,7 @@
 }
 
 .header__brand-name span {
-  color: #d66c4e;
+  color: var(--nb-secondary);
 }
 
 .header__navigation {
@@ -87,7 +104,7 @@
 
 .header__link:hover,
 .header__link.router-link-active {
-  color: #d66c4e;
+  color: var(--nb-secondary);
 }
 
 .header__cart {
@@ -98,7 +115,7 @@
   gap: 8px;
   padding: 0 14px;
   border: 2px solid #202020;
-  background-color: #8edbd5;
+  background-color: var(--nb-accent);
   box-shadow: 3px 3px 0 #202020;
   color: #202020;
   font-size: 0.875rem;
@@ -114,10 +131,23 @@
   box-shadow: 5px 5px 0 #202020;
 }
 
+.header__cart-count {
+  --size: 22px;
+  background-color: var(--nb-secondary);
+  border-radius: 50%;
+  width: var(--size);
+  height: var(--size);
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
+  border: 1px solid #202020;
+  border-radius: 50%;
+  font-size: 0.7rem;
+}
 .header__brand:focus-visible,
 .header__link:focus-visible,
 .header__cart:focus-visible {
-  outline: 3px solid #d66c4e;
+  outline: 3px solid var(--nb-secondary);
   outline-offset: 4px;
 }
 

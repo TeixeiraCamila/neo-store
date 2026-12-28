@@ -61,7 +61,7 @@ function increase() {
   width: fit-content;
   align-items: center;
   border: 2px solid #202020;
-  background-color: #fffdf8;
+  background-color: var(--nb-bg);
 }
 
 .product-quantity__button {
@@ -70,7 +70,7 @@ function increase() {
   height: 42px;
   place-items: center;
   border: 0;
-  background-color: #f5c84c;
+  background-color: var(--nb-primary);
   color: #202020;
   cursor: pointer;
   font-size: 1.25rem;
@@ -83,7 +83,7 @@ function increase() {
 }
 
 .product-quantity__button:focus-visible {
-  outline: 3px solid #d66c4e;
+  outline: 3px solid var(--nb-secondary);
   outline-offset: -4px;
 }
 

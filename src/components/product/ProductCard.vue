@@ -58,7 +58,7 @@ const formattedPrice = computed(() => {
   height: 100%;
   overflow: hidden;
   border: 2px solid #202020;
-  background-color: #fffdf8;
+  background-color: var(--nb-bg);
   box-shadow: 5px 5px 0 #202020;
   transition:
     transform 180ms ease,
@@ -79,7 +79,7 @@ const formattedPrice = computed(() => {
 }
 
 .product-card__link:focus-visible {
-  outline: 3px solid #e87850;
+  outline: 3px solid var(--nb-secondary);
   outline-offset: 4px;
 }
 
@@ -88,7 +88,7 @@ const formattedPrice = computed(() => {
   overflow: hidden;
   aspect-ratio: 4 / 3;
   border-bottom: 2px solid #202020;
-  background-color: #f0d8ec;
+  background-color: var(--nb-purple);
 }
 
 .product-card__image {
@@ -109,7 +109,7 @@ const formattedPrice = computed(() => {
   left: 12px;
   padding: 5px 9px;
   border: 2px solid #202020;
-  background-color: #fffdf8;
+  background-color: var(--nb-bg);
   color: #202020;
   font-size: 0.75rem;
   font-weight: 700;
@@ -164,7 +164,7 @@ const formattedPrice = computed(() => {
   height: 36px;
   place-items: center;
   border: 2px solid #202020;
-  background-color: #f5c84c;
+  background-color: var(--nb-primary);
   color: #202020;
   font-size: 1.25rem;
   font-weight: 800;

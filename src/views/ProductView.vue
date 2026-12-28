@@ -4,6 +4,9 @@ import { RouterLink, useRoute } from 'vue-router'
 
 import ProductQuantity from '@/components/product/ProductQuantity.vue'
 import { products } from '@/data/products'
+import { useCartStore } from '@/stores/cart'
+
+const cartStore = useCartStore()
 
 const route = useRoute()
 
@@ -33,6 +36,9 @@ const totalPrice = computed(() => {
 })
 
 function handleAddToCart() {
+  if (!product.value) return
+
+  cartStore.addItem(product.value.slug, quantity.value)
   addedFeedback.value = true
 }
 </script>
@@ -87,7 +93,7 @@ function handleAddToCart() {
         </button>
 
         <p v-if="addedFeedback" class="product-detail__feedback" role="status">
-          A integração do carrinho será conectada na próxima fase.
+          Produto adicionado ao carrinho com sucesso!
         </p>
 
         <RouterLink to="/" class="product-detail__back"> ← Continuar explorando </RouterLink>

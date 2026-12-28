@@ -46,7 +46,7 @@ defineProps<Props>()
 .product-grid__eyebrow {
   display: inline-block;
   margin-bottom: 8px;
-  color: #d66c4e;
+  color: var(--nb-secondary);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -66,7 +66,7 @@ defineProps<Props>()
   flex-shrink: 0;
   padding: 7px 10px;
   border: 2px solid #202020;
-  background-color: #f5c84c;
+  background-color: var(--nb-primary);
   color: #202020;
   font-size: 0.75rem;
   font-weight: 800;
