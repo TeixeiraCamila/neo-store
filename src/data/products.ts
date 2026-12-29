@@ -51,4 +51,14 @@ export const products: Product[] = [
     image: '/images/product-5.webp',
     category: 'Áudio',
   },
+  {
+    id: 6,
+    slug: 'walkman-portatil-vintage-azul-laranja',
+    name: 'Walkman Portátil Vintage Azul e Laranja',
+    description:
+      'Reviva a nostalgia dos anos 80 e 90 com este toca-fitas portátil de estilo retrô. Com acabamento em azul vibrante e detalhes em laranja, visor frontal para fita cassete, controles analógicos na parte superior e fones de ouvido com almofadas laranjas, é a combinação perfeita entre personalidade e nostalgia.',
+    price: 259.9,
+    image: '/images/product-6.webp',
+    category: 'Áudio',
+  },
 ]
