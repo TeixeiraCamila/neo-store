@@ -184,14 +184,13 @@ function handleSubmit() {
       Pagamento simulado com o mock autorizado pelo desafio. Nenhuma cobrança é feita.
     </p>
 
-    <!-- Etapa 6: resultado -->
     <div
       v-if="isFinal"
       class="checkout__box checkout__result"
       :class="`checkout__result--${status}`"
       role="status"
     >
-      <h2>6. Resultado — {{ resultTitle }}</h2>
+      <h2>Resultado — {{ resultTitle }}</h2>
       <p>{{ result.message }}</p>
       <p v-if="result.transactionId" class="checkout__reference">
         Referência {{ result.transactionId }}
@@ -212,7 +211,6 @@ function handleSubmit() {
 
     <template v-else>
       <div class="checkout__box--wrapper">
-        <!-- Itens do pedido -->
         <ul class="checkout__box checkout__items">
           <li class="checkout__items-title">Seu pedido</li>
           <li v-for="item in cart.cartProducts" :key="item.productSlug" class="checkout__row">
@@ -388,9 +386,8 @@ function handleSubmit() {
           <button v-if="isCreating" type="button" @click="cancel">Cancelar pagamento</button>
         </form>
 
-        <!-- Etapa 5: processamento -->
         <div v-else class="checkout__box checkout__simulation" role="status">
-          <h2>5. Processamento</h2>
+          <h2>Processamento</h2>
           <p>{{ result.message }}</p>
 
           <PixQrCode

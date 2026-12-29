@@ -19,14 +19,4 @@ const ui = useUiStore()
   <CartDrawer :open="ui.cartOpen" @close="ui.closeCart()" />
 </template>
 
-<style>
-.app {
-  display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-}
-
-.app__main {
-  flex: 1;
-}
-</style>
+<style></style>
