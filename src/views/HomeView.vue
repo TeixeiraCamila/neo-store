@@ -12,6 +12,11 @@ import { products } from '@/data/products'
 </template>
 
 <style lang="css">
+.home {
+  width: min(100% - 32px, 1200px);
+  display: block;
+  margin: 2rem auto;
+}
 .home__products {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
