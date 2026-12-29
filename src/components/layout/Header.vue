@@ -1,12 +1,10 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup lang="ts">
 import { useCartStore } from '@/stores/cart'
+import { useUiStore } from '@/stores/ui'
 
 const cartStore = useCartStore()
-
-const emit = defineEmits<{
-  'open-cart': []
-}>()
+const ui = useUiStore()
 </script>
 
 <template>
@@ -27,7 +25,7 @@ const emit = defineEmits<{
           type="button"
           class="header__cart"
           :aria-label="`Abrir carrinho. ${cartStore.totalItems} itens`"
-          @click="emit('open-cart')"
+          @click="ui.openCart()"
         >
           <span aria-hidden="true">↗</span>
           Carrinho

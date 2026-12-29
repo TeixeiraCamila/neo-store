@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import Header from '@/components/layout/Header.vue'
 import Footer from '@/components/layout/Footer.vue'
 import CartDrawer from '@/components/cart/CartDrawer.vue'
+import { useUiStore } from '@/stores/ui'
 
-const isCartOpen = ref(false)
+const ui = useUiStore()
 </script>
 
 <template>
-  <Header @open-cart="isCartOpen = true" />
+  <Header />
 
   <main>
     <RouterView />
@@ -16,7 +16,7 @@ const isCartOpen = ref(false)
 
   <Footer />
 
-  <CartDrawer :open="isCartOpen" @close="isCartOpen = false" />
+  <CartDrawer :open="ui.cartOpen" @close="ui.closeCart()" />
 </template>
 
 <style>

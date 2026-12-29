@@ -5,8 +5,10 @@ import { RouterLink, useRoute } from 'vue-router'
 import ProductQuantity from '@/components/product/ProductQuantity.vue'
 import { products } from '@/data/products'
 import { useCartStore } from '@/stores/cart'
+import { useUiStore } from '@/stores/ui'
 
 const cartStore = useCartStore()
+const ui = useUiStore()
 
 const route = useRoute()
 
@@ -36,10 +38,11 @@ const totalPrice = computed(() => {
 })
 
 function handleAddToCart() {
-  if (!product.value) return
+  if (!product.value || !product.value.available) return
 
   cartStore.addItem(product.value.slug, quantity.value)
   addedFeedback.value = true
+  ui.openCart()
 }
 </script>
 
@@ -55,7 +58,13 @@ function handleAddToCart() {
 
     <section class="product-detail">
       <div class="product-detail__image-wrapper">
-        <img class="product-detail__image" :src="product.image" :alt="product.name" />
+        <img
+          class="product-detail__image"
+          :src="product.image"
+          :alt="product.name"
+          width="1376"
+          height="768"
+        />
 
         <span class="product-detail__category">
           {{ product.category }}
@@ -78,6 +87,13 @@ function handleAddToCart() {
           <strong>{{ formattedPrice }}</strong>
         </div>
 
+        <p
+          class="product-detail__availability"
+          :class="{ 'product-detail__availability--out': !product.available }"
+        >
+          {{ product.available ? 'Em estoque — pronto para envio' : 'Esgotado no momento' }}
+        </p>
+
         <div class="product-detail__purchase">
           <ProductQuantity v-model="quantity" />
 
@@ -87,8 +103,13 @@ function handleAddToCart() {
           </div>
         </div>
 
-        <button type="button" class="product-detail__button" @click="handleAddToCart">
-          Adicionar ao carrinho
+        <button
+          type="button"
+          class="product-detail__button"
+          :disabled="!product.available"
+          @click="handleAddToCart"
+        >
+          {{ product.available ? 'Adicionar ao carrinho' : 'Produto esgotado' }}
           <span aria-hidden="true">→</span>
         </button>
 
@@ -249,6 +270,23 @@ function handleAddToCart() {
   font-weight: 900;
 }
 
+.product-detail__availability {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 0;
+  padding: 5px 10px;
+  border: 2px solid #202020;
+  background-color: #8edbd5;
+  color: #202020;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.product-detail__availability--out {
+  background-color: var(--nb-secondary);
+}
+
 .product-detail__button {
   display: flex;
   width: 100%;
@@ -269,7 +307,15 @@ function handleAddToCart() {
     box-shadow 180ms ease;
 }
 
-.product-detail__button:hover {
+.product-detail__button:disabled {
+  background-color: #e6e6e6;
+  box-shadow: none;
+  color: #626262;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.product-detail__button:hover:not(:disabled) {
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 #202020;
 }
