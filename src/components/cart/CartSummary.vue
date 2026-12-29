@@ -1,5 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+function goToCheckout() {
+  emit('continue-shopping')
+  router.push('/checkout')
+}
 
 interface Props {
   subtotal: number
@@ -38,6 +46,11 @@ const formattedSubtotal = computed(() => {
       <span>Total</span>
       <strong>{{ formattedSubtotal }}</strong>
     </div>
+
+    <button type="button" class="cart-summary__button" @click="goToCheckout">
+      Continuar para checkout
+      <span aria-hidden="true">→</span>
+    </button>
 
     <button type="button" class="cart-summary__continue" @click="emit('continue-shopping')">
       Continuar comprando
@@ -90,6 +103,37 @@ const formattedSubtotal = computed(() => {
   font-weight: 900;
 }
 
+.cart-summary__button {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  border: 2px solid #202020;
+  background-color: #8edbd5;
+  box-shadow: 4px 4px 0 #202020;
+  color: #202020;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.cart-summary__back {
+  color: #202020;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cart-summary__button:focus-visible,
+.cart-summary__back:focus-visible {
+  outline: 3px solid #d66c4e;
+  outline-offset: 4px;
+}
+
 .cart-summary__continue {
   padding: 8px;
   border: 0;
@@ -107,6 +151,7 @@ const formattedSubtotal = computed(() => {
   color: #d66c4e;
 }
 
+.cart-summary__button:focus-visible,
 .cart-summary__continue:focus-visible {
   outline: 3px solid #d66c4e;
   outline-offset: 4px;
