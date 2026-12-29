@@ -32,7 +32,6 @@ const form = reactive({
   name: '',
   email: '',
   cpf: '',
-  password: '',
   method: 'pix' as PaymentMethod,
   card: { number: '', holder: '', expiry: '', cvv: '' },
 })
@@ -42,14 +41,12 @@ const touched = reactive({
   name: false,
   email: false,
   cpf: false,
-  password: false,
 })
 
 const identificationErrors = computed(() => ({
   name: form.name.trim().length >= 3 ? '' : 'Informe seu nome.',
   email: isValidEmail(form.email) ? '' : 'Informe um e-mail válido.',
   cpf: isValidCpf(form.cpf) ? '' : 'CPF inválido. Confira os números.',
-  password: form.password.length >= 6 ? '' : 'A senha precisa ter ao menos 6 caracteres.',
 }))
 
 // As opções de pagamento só aparecem com a identificação completa.
@@ -148,7 +145,6 @@ function handleSubmit() {
     touched.name = true
     touched.email = true
     touched.cpf = true
-    touched.password = true
     return
   }
 
@@ -240,7 +236,7 @@ function handleSubmit() {
 
         <form v-if="!isSimulation" class="checkout__box" novalidate @submit.prevent="handleSubmit">
           <fieldset class="checkout__fieldset">
-            <legend>3. Identificação</legend>
+            <legend>Identificação</legend>
 
             <label for="name">Nome completo</label>
             <input
@@ -288,24 +284,6 @@ function handleSubmit() {
               @blur="touched.cpf = true"
             />
             <span id="cpf-error" class="checkout__error">{{ identificationError('cpf') }}</span>
-
-            <label for="password">Senha</label>
-            <input
-              id="password"
-              v-model="form.password"
-              type="password"
-              autocomplete="current-password"
-              :disabled="isCreating"
-              :aria-invalid="!!identificationError('password')"
-              aria-describedby="password-error password-hint"
-              @blur="touched.password = true"
-            />
-            <span id="password-hint" class="checkout__hint">
-              Usada só para identificar você neste navegador: não é guardada nem enviada.
-            </span>
-            <span id="password-error" class="checkout__error">
-              {{ identificationError('password') }}
-            </span>
           </fieldset>
 
           <p v-if="!isIdentificationComplete" class="checkout__hint" role="status">
@@ -313,7 +291,7 @@ function handleSubmit() {
           </p>
 
           <fieldset v-if="isIdentificationComplete" class="checkout__fieldset">
-            <legend>4. Pagamento</legend>
+            <legend>Pagamento</legend>
             <p class="checkout__hint">Escolha o método disponível na gateway (simulada):</p>
 
             <div class="checkout__methods">
@@ -512,42 +490,6 @@ function handleSubmit() {
 .checkout__hint {
   color: #626262;
   font-size: 0.75rem;
-}
-
-.checkout__identity {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border: var(--nb-border-sm);
-  background: var(--nb-accent);
-  font-size: 0.875rem;
-}
-
-.checkout__identity strong {
-  overflow-wrap: anywhere;
-}
-
-.checkout__identity-button {
-  width: auto;
-  min-height: 0;
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  color: #202020;
-  cursor: pointer;
-  font-size: 0.8rem;
-  font-weight: 800;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.checkout__identity-notice {
-  margin: 0;
-  color: #626262;
-  font-size: 0.8rem;
 }
 
 .checkout__methods {

@@ -10,7 +10,6 @@ const VALID = {
   name: 'Maria da Silva',
   email: 'maria@exemplo.com',
   cpf: '52998224725',
-  password: 'senha123',
 }
 
 async function mountCheckout(): Promise<VueWrapper> {
@@ -40,7 +39,6 @@ async function fillValidIdentification(wrapper: VueWrapper) {
   await wrapper.find('#name').setValue(VALID.name)
   await wrapper.find('#email').setValue(VALID.email)
   await wrapper.find('#cpf').setValue(VALID.cpf)
-  await wrapper.find('#password').setValue(VALID.password)
 }
 
 describe('CheckoutView — jornada do comprador', () => {
@@ -55,11 +53,10 @@ describe('CheckoutView — jornada do comprador', () => {
   it('apresenta a identificação e o resumo do pedido, com o pagamento ainda bloqueado', async () => {
     const wrapper = await mountCheckout()
 
-    expect(wrapper.text()).toContain('3. Identificação')
+    expect(wrapper.text()).toContain('Identificação')
     expect(wrapper.text()).toContain('Seu pedido')
     expect(wrapper.text()).toContain('Câmera Instantânea Retrô Pop')
     expect(wrapper.text()).toContain('Complete a identificação para liberar o método de pagamento')
-    expect(wrapper.text()).not.toContain('4. Pagamento')
     expect(wrapper.findAll('input[name="method"]')).toHaveLength(0)
   })
 
@@ -68,14 +65,12 @@ describe('CheckoutView — jornada do comprador', () => {
 
     await wrapper.find('#name').setValue(VALID.name)
     await wrapper.find('#email').setValue(VALID.email)
+    await wrapper.find('#cpf').setValue('123')
+
+    expect(wrapper.findAll('input[name="method"]')).toHaveLength(0)
+
     await wrapper.find('#cpf').setValue(VALID.cpf)
-    await wrapper.find('#password').setValue('123')
 
-    expect(wrapper.text()).not.toContain('4. Pagamento')
-
-    await wrapper.find('#password').setValue(VALID.password)
-
-    expect(wrapper.text()).toContain('4. Pagamento')
     expect(wrapper.findAll('input[name="method"]')).toHaveLength(3)
     expect(wrapper.find('input[name="method"]:checked').exists()).toBe(true)
   })
@@ -86,7 +81,6 @@ describe('CheckoutView — jornada do comprador', () => {
     await wrapper.find('#name').setValue('Ana')
     await wrapper.find('#email').setValue('email-invalido')
     await wrapper.find('#cpf').setValue('11111111111')
-    await wrapper.find('#password').setValue('123')
     await wrapper.find('form').trigger('submit')
 
     expect(wrapper.text()).toContain('Informe um e-mail válido')
@@ -103,10 +97,7 @@ describe('CheckoutView — jornada do comprador', () => {
     await wrapper.get('.checkout__simulation-confirm').trigger('click')
     await vi.runAllTimersAsync()
 
-    // Só o carrinho é persistido; nada de dados do comprador (antes o e-mail era salvo).
-    expect(Object.keys(localStorage)).toEqual(['neo-store-cart'])
-    // Nada de dados do comprador no navegador: só o carrinho (recurso do app)
-    // e o scroll do vue-router, que não guardam identidade.
+    // Só o carrinho é persistido; o vue-router guarda apenas o scroll.
     expect(Object.keys(localStorage)).toEqual(['neo-store-cart'])
     expect(Object.keys(sessionStorage)).toEqual(['vue-router:scroll'])
   })
