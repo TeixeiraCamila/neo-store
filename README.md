@@ -1,54 +1,96 @@
-# neo-store
+# Neo Store
 
-This template should help get you started developing with Vue 3 in Vite.
+Loja virtual demonstrativa com estética neo-brutalista, desenvolvida para o desafio técnico de Desenvolvedor Front-end Júnior.
 
-## Recommended IDE Setup
+**Objetivo:** apresentar um fluxo de compra completo no front-end: catálogo, produto, carrinho, checkout e retorno do pagamento.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Tecnologias
 
-## Recommended Browser Setup
+Vue 3, TypeScript, Vite, Vue Router, Pinia, CSS com design tokens, Vitest, ESLint, Oxlint e Prettier.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Arquitetura
 
-## Type Support for `.vue` Imports in TS
+```text
+View → composable → serviço de pagamento → adapter mock
+```
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+| Pasta             | Responsabilidade               |
+| ----------------- | ------------------------------ |
+| `src/views`       | Páginas                        |
+| `src/components`  | Componentes de interface       |
+| `src/composables` | Estado do fluxo de pagamento   |
+| `src/services`    | Serviço e adapter de pagamento |
+| `src/stores`      | Carrinho                       |
+| `src/types`       | Tipos e contratos              |
 
-## Customize configuration
+## Como executar
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Requer Node.js `^22.18.0` ou `>=24.12.0`.
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Não há banco de dados. O carrinho fica no navegador.
 
-```sh
-npm run build
-```
+## Variáveis de ambiente
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+Nenhuma é necessária. O `.env.example` existe apenas para registrar isso: não há tokens nem segredos no projeto.
+
+## Pagamento
+
+### Integração escolhida
+
+**Juntos Se Faz** (ambiente Staging), Pix. [Documentação](https://www.juntosefaz.com.br/gateway/docs).
+
+A Pagsmile não foi usada porque o cadastro exige empresa com mais de um ano, requisito que não atendo.
+
+### Limitação: o pagamento é um mock
+
+A API documentada da Juntos Se Faz exige autenticação com Bearer token. Não encontrei na documentação consultada chave pública, SDK ou checkout destinado ao navegador.
+
+O desafio proíbe back-end próprio e tokens privados no front-end. Por isso, seguindo a seção 3 da proposta, o projeto **não envia requisições à gateway**: o pagamento é um mock identificado na interface, e nenhuma cobrança ou aprovação real acontece.
+
+### Fluxo
+
+1. A pessoa revisa o carrinho e informa nome e e-mail.
+2. Os campos são validados.
+3. O mock gera um QR Code de demonstração, que não é um Pix válido.
+4. A pessoa clica em "Simular confirmação" ou cancela.
+5. A tela mostra o resultado, sempre identificado como simulação.
+
+Estados: carregando, iniciado, sucesso, cancelado e falha. O carrinho só é limpo no sucesso simulado.
+
+| URL                            | Cenário                  |
+| ------------------------------ | ------------------------ |
+| `/checkout`                    | Sucesso simulado         |
+| `/checkout?pagamento=declined` | Recusa na confirmação    |
+| `/checkout?pagamento=error`    | Falha ao gerar o QR Code |
+
+Uma integração real exigiria um servidor para guardar o token, o que está fora do escopo.
+
+## Testes e qualidade
 
 ```sh
 npm run test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
+npm run type-check
 npm run lint
+npm run build
 ```
+
+## API e Swagger
+
+Não se aplica: o projeto não tem API própria.
+
+## Uso de inteligência artificial
+
+| Ferramenta | Onde foi usada                                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------- |
+| Claude     | Análise do repositório e da proposta, sugestão de código do checkout, CSS mobile first e redação deste README |
+
+**Como revisei e testei:** o código foi revisado de forma estática (leitura dos contratos de tipos, do fluxo de checkout e do uso da gateway) e verificado com as ferramentas do projeto: `npm run test:unit`, `npm run type-check`, `npm run lint` e `npm run build`, todos executados sem erros. Os testes do fluxo de pagamento foram ajustados para o fluxo real em duas etapas (geração do Pix e confirmação), o teste de montagem do `App` passou a instalar o Pinia e a documentação da Juntos Se Faz foi consultada diretamente para confirmar a ausência de SDK de navegador.
+
+## Deploy
+
+Não publicado. O repositório inclui um `vercel.json` pronto para deploy estático em qualquer hospedagem (Vercel, Netlify, GitHub Pages com fallback de rota).
