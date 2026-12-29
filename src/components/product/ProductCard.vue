@@ -25,11 +25,20 @@ const formattedPrice = computed(() => {
       :aria-label="`Ver detalhes de ${product.name}`"
     >
       <div class="product-card__image-wrapper">
-        <img class="product-card__image" :src="product.image" :alt="product.name" loading="lazy" />
+        <img
+          class="product-card__image"
+          :src="product.image"
+          :alt="product.name"
+          width="1376"
+          height="768"
+          loading="lazy"
+        />
 
         <span class="product-card__category">
           {{ product.category }}
         </span>
+
+        <span v-if="!product.available" class="product-card__soldout"> Esgotado </span>
       </div>
 
       <div class="product-card__content">
@@ -113,6 +122,19 @@ const formattedPrice = computed(() => {
   color: #202020;
   font-size: 0.75rem;
   font-weight: 700;
+  text-transform: uppercase;
+}
+
+.product-card__soldout {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 9px;
+  border: 2px solid #202020;
+  background-color: var(--nb-secondary);
+  color: #202020;
+  font-size: 0.75rem;
+  font-weight: 900;
   text-transform: uppercase;
 }
 

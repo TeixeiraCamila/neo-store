@@ -10,6 +10,7 @@ export const products: Product[] = [
     price: 449.9,
     image: '/images/product-1.webp',
     category: 'Fotografia',
+    available: true,
   },
   {
     id: 2,
@@ -20,6 +21,7 @@ export const products: Product[] = [
     price: 329.9,
     image: '/images/product-2.webp',
     category: 'Áudio',
+    available: true,
   },
   {
     id: 3,
@@ -30,6 +32,7 @@ export const products: Product[] = [
     price: 219.9,
     image: '/images/product-3.webp',
     category: 'Decoração',
+    available: true,
   },
   {
     id: 4,
@@ -40,6 +43,7 @@ export const products: Product[] = [
     price: 279.9,
     image: '/images/product-4.webp',
     category: 'Games',
+    available: true,
   },
   {
     id: 5,
@@ -50,6 +54,7 @@ export const products: Product[] = [
     price: 259.9,
     image: '/images/product-5.webp',
     category: 'Áudio',
+    available: true,
   },
   {
     id: 6,
@@ -60,5 +65,6 @@ export const products: Product[] = [
     price: 259.9,
     image: '/images/product-6.webp',
     category: 'Áudio',
+    available: false,
   },
 ]

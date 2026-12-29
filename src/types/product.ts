@@ -6,4 +6,5 @@ export interface Product {
   price: number
   image: string
   category: string
+  available: boolean
 }
