@@ -15,7 +15,7 @@ defineProps<Props>()
       <div>
         <span class="product-grid__eyebrow">Nossa coleção</span>
 
-        <h2 id="product-grid-title" class="product-grid__title">Encontre seu próximo clássico.</h2>
+        <h1 id="product-grid-title" class="product-grid__title">Encontre seu próximo clássico.</h1>
       </div>
 
       <span class="product-grid__count"> {{ products.length }} produtos </span>
