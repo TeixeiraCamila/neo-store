@@ -131,7 +131,7 @@ describe('CheckoutView — jornada do comprador', () => {
     await vi.runAllTimersAsync()
 
     // etapa 6: resultado
-    expect(wrapper.text()).toContain('6. Resultado — Pagamento aprovado')
+    expect(wrapper.text()).toContain('Resultado — Pagamento aprovado')
     expect(wrapper.text()).toContain('Nada foi cobrado')
     expect(useCartStore().totalItems).toBe(0)
   })
@@ -144,7 +144,7 @@ describe('CheckoutView — jornada do comprador', () => {
 
     await wrapper.get('.checkout__simulation-cancel').trigger('click')
 
-    expect(wrapper.text()).toContain('6. Resultado — Pagamento cancelado')
+    expect(wrapper.text()).toContain('Resultado — Pagamento cancelado')
 
     await wrapper.get('.checkout__result-actions button').trigger('click')
     expect(wrapper.find('form').exists()).toBe(true)

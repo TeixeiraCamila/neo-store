@@ -119,17 +119,7 @@ const formattedSubtotal = computed(() => {
   text-decoration: none;
 }
 
-.cart-summary__back {
-  color: #202020;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.cart-summary__button:focus-visible,
-.cart-summary__back:focus-visible {
+.cart-summary__button:focus-visible {
   outline: 3px solid #d66c4e;
   outline-offset: 4px;
 }
