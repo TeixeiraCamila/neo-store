@@ -24,7 +24,7 @@ Home (/)
 
 **Pré-condição:** aplicação carregada.
 
-**Fluxo principal:** 1. Visitante acessa `/`. 2. Sistema apresenta cinco
+**Fluxo principal:** 1. Visitante acessa `/`. 2. Sistema apresenta seis
 produtos. 3. Cada card apresenta imagem, nome, preço e ação para abrir
 detalhes. 4. Visitante seleciona um produto. 5. Sistema navega para a
 rota de detalhe correspondente.
@@ -42,7 +42,8 @@ e categoria. 2. Visitante escolhe quantidade válida. 3. Visitante aciona
 quantidade. 5. Sistema atualiza o contador do carrinho. 6. Sistema
 apresenta feedback acessível.
 
-**Exceção:** slug inválido apresenta estado 404 da aplicação.
+**Exceção:** slug inválido apresenta produto não encontrado.
+Produto esgotado não pode ser adicionado.
 
 ## 4. Caso de uso: editar carrinho
 
@@ -59,35 +60,29 @@ explícita.
 
 **Pré-condições:** carrinho possui pelo menos um item.
 
-1.  Visitante abre `/checkout`.
-2.  Sistema apresenta resumo calculado.
-3.  Visitante preenche os campos necessários.
-4.  Sistema valida os dados.
-5.  Se houver erro, apresenta mensagens junto aos campos.
-6.  Se válido, habilita o início do pagamento.
+1.  Visitante abre `/checkout` e vê o resumo do pedido.
+2.  Preenche nome, e-mail e CPF.
+3.  Erros aparecem junto aos campos.
+4.  Com os dados válidos, o sistema libera Pix, cartão ou boleto.
+5.  No cartão, preenche número, nome, validade e CVV.
 
 ## 6. Caso de uso: processar pagamento
 
-1.  Usuário aciona o botão de pagamento.
-2.  Interface muda para `loading`.
-3.  Sistema impede novo envio.
-4.  Adaptador selecionado é executado.
-5.  Resultado é normalizado para o contrato interno.
-6.  Interface apresenta estado correspondente.
-7.  Se `simulated` for verdadeiro, a interface exibe aviso explícito.
+1.  Usuário aciona "Iniciar pagamento"; a interface entra em `loading`.
+2.  O mock responde `initiated` e a tela mostra o QR Code (Pix), o resumo
+    do cartão ou o boleto de demonstração.
+3.  Usuário aciona "Simular resposta da gateway" ou cancela.
+4.  Sistema mostra o resultado, identificado como simulação.
+5.  Em falha ou cancelamento, permite tentar novamente.
 
-**Mapeamento de estados da gateway:**
+| URL                            | Resultado   |
+| ------------------------------ | ----------- |
+| `/checkout`                    | `success`   |
+| `/checkout?pagamento=pending`  | `pending`   |
+| `/checkout?pagamento=declined` | `failed`    |
+| `/checkout?pagamento=error`    | `failed`    |
 
-  Gateway      Interface
-  ------------ -------------
-  `pending`    `initiated`
-  `approved`   `success`
-  `declined`   `failed`
-  `failed`     `failed`
-
-`cancelled` é reservado para cancelamento efetivo. Erro de rede, timeout
-e erro de autenticação devem ser tratados como falhas, não como
-cancelamento.
+O carrinho só é limpo em `success`.
 
 ## 7. Estados de tela necessários
 

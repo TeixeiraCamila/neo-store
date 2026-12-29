@@ -2,97 +2,33 @@
 
 ## 1. Visão arquitetural
 
-Aplicação front-end estática, organizada por responsabilidades e
-funcionalidades.
+Aplicação front-end estática, sem servidor, banco de dados ou API.
 
 ``` text
-Vue Views
-   |
-   +--> Feature Components
-   |       |
-   |       +--> Pinia Cart Store
-   |       +--> Catalog Data
-   |       +--> Checkout Composable
-   |
-   +--> Payment Service
-             |
-             +--> Juntos Se Faz Adapter (somente se autorizado)
-             |
-             +--> Mock Adapter (fallback documentado)
+CheckoutView → usePaymentFlow → payment.service → payment-mock.adapter
+      └─────→ cart store (Pinia) → catálogo estático
 ```
-
-Não existe servidor próprio, banco de dados ou API de catálogo.
 
 ## 2. Stack
 
--   Vue 3 + Composition API.
--   TypeScript em modo strict.
--   Vite.
--   Vue Router.
--   Pinia para carrinho compartilhado.
--   CSS puro com custom properties.
--   Vitest + Vue Test Utils.
--   Zod para validação, se a validação declarativa justificar a
-    dependência.
--   Lucide Vue Next para ícones, se necessário.
+Vue 3 (Composition API), TypeScript, Vite, Vue Router, Pinia, CSS com
+custom properties, `qrcode`, Vitest, Vue Test Utils, ESLint e Oxlint.
 
 ## 3. Estrutura sugerida
 
 ``` text
 src/
-├── assets/
-│   ├── images/
-│   └── fonts/
-├── components/
-│   ├── layout/
-│   │   ├── AppHeader.vue
-│   │   ├── AppFooter.vue
-│   │   └── AppContainer.vue
-│   └── ui/
-│       ├── BaseButton.vue
-│       ├── BaseInput.vue
-│       ├── BaseCard.vue
-│       └── BaseAlert.vue
-├── features/
-│   ├── catalog/
-│   │   ├── components/
-│   │   │   └── ProductCard.vue
-│   │   ├── data/
-│   │   │   └── products.ts
-│   │   └── types/
-│   │       └── product.types.ts
-│   ├── cart/
-│   │   ├── components/
-│   │   │   ├── CartItem.vue
-│   │   │   └── CartSummary.vue
-│   │   └── stores/
-│   │       └── cart.store.ts
-│   └── checkout/
-│       ├── components/
-│       │   ├── CheckoutForm.vue
-│       │   ├── OrderSummary.vue
-│       │   └── PaymentStatus.vue
-│       ├── composables/
-│       │   └── usePaymentFlow.ts
-│       ├── services/
-│       │   ├── payment.service.ts
-│       │   ├── juntosefaz.adapter.ts
-│       │   └── payment-mock.adapter.ts
-│       ├── schemas/
-│       │   └── checkout.schema.ts
-│       └── types/
-│           └── payment.types.ts
+├── __tests__/
+├── components/   (cart, checkout, layout, product)
+├── composables/  usePaymentFlow.ts
+├── data/         products.ts
 ├── router/
-│   └── index.ts
-├── styles/
-│   ├── design-tokens.css
-│   ├── reset.css
-│   └── global.css
-├── views/
-│   ├── HomeView.vue
-│   ├── ProductDetailView.vue
-│   ├── CheckoutView.vue
-│   └── NotFoundView.vue
+├── services/     payment.service.ts, payment-mock.adapter.ts
+├── stores/       cart.ts, ui.ts
+├── styles/       design-tokens.css, reset.css, global.css
+├── types/        cart.ts, payment.ts, product.ts
+├── utils/        validation.ts
+├── views/        HomeView, ProductView, CheckoutView
 ├── App.vue
 └── main.ts
 ```
@@ -106,8 +42,7 @@ complexas nas views.
 
 ### Catalog
 
-Manter o modelo e os cinco produtos estáticos. Não criar camada HTTP
-para dados locais.
+Manter o modelo e os produtos estáticos. Sem camada HTTP.
 
 ### Cart Store
 
@@ -126,10 +61,7 @@ detalhes visuais.
 
 ### Adapters
 
-Traduzir o contrato interno para o contrato externo da gateway ou
-produzir resposta mock. O adaptador Juntos Se Faz só deve ser
-implementado se a empresa autorizar credencial pública e uso direto do
-browser.
+Implementar o contrato `PaymentAdapter`. Hoje existe apenas o mock.
 
 ## 5. Decisões arquiteturais (ADR)
 
@@ -137,7 +69,7 @@ browser.
 
 **Status:** aceito.
 
-**Contexto:** somente cinco produtos e sem back-end.
+**Contexto:** somente seis produtos e sem back-end.
 
 **Decisão:** armazenar os produtos em módulo TypeScript versionado.
 
@@ -179,7 +111,7 @@ pode ser identificado sem fingir aprovação real.
 
 **Status:** aceito.
 
-**Decisão:** não simular endpoints para um catálogo fixo de cinco
+**Decisão:** não simular endpoints para um catálogo fixo de seis
 produtos.
 
 **Consequência:** dados locais simples; mock fica limitado ao pagamento
@@ -187,12 +119,13 @@ se integração segura não for possível.
 
 ## 6. Rotas
 
-  Path                 Nome               View
-  -------------------- ------------------ ---------------------
-  `/`                  `home`             `HomeView`
-  `/produto/:slug`     `product-detail`   `ProductDetailView`
-  `/checkout`          `checkout`         `CheckoutView`
-  `/:pathMatch(.*)*`   `not-found`        `NotFoundView`
+| Path             | Nome       | View           |
+| ---------------- | ---------- | -------------- |
+| `/`              | `home`     | `HomeView`     |
+| `/produto/:slug` | `product`  | `ProductView`  |
+| `/checkout`      | `checkout` | `CheckoutView` |
+
+Na Vercel, `vercel.json` redireciona as rotas para `index.html`.
 
 ## 7. Padrões de implementação
 

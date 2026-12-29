@@ -9,10 +9,10 @@ Se Faz.
 -   **Navegação:** Vue Router.
 -   **Estado compartilhado:** Pinia.
 -   **Persistência local:** `localStorage` somente para o carrinho.
--   **Catálogo:** cinco produtos estáticos, versionados no repositório.
--   **Pagamento:** integração Juntos Se Faz em staging, somente se
-    houver credencial oficialmente autorizada para uso no navegador;
-    caso contrário, mock claramente identificado.
+-   **Catálogo:** seis produtos estáticos (um esgotado), versionados no repositório.
+-   **Pagamento:** mock identificado (Pix, cartão e boleto). A API da
+    Juntos Se Faz exige Bearer Token, que não pode ficar no navegador.
+-   **Deploy:** Vercel.
 -   **Interface:** Neo-Brutalism básico, mobile first.
 -   **Restrições:** sem back-end próprio, banco de dados ou serviço
     pago.
@@ -63,12 +63,6 @@ Se Faz.
 
 ## Premissas e decisões pendentes
 
--   O tema comercial e os cinco produtos ainda podem ser definidos; os
-    documentos não inventam produtos finais.
--   O uso direto do Bearer Token no navegador não está autorizado pela
-    documentação consultada. Não expor token privado.
--   Confirmar com a Juntos Se Faz se existe credencial
-    pública/client-side e suporte a CORS. Se não existir, utilizar o
-    mock previsto no desafio.
--   A integração em staging, mesmo quando disponível, é simulada e não
-    representa pagamento real.
+-   Decisão tomada: usar o mock previsto na seção 3 do desafio
+    (ver `06-integracao-pagamento.md`).
+-   Nenhuma requisição é enviada à gateway e nenhum valor é cobrado.

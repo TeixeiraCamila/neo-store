@@ -3,7 +3,7 @@
 ## 1. Objetivo
 
 Construir uma pequena loja virtual demonstrativa que permita ao
-visitante consultar cinco produtos, visualizar detalhes, montar um
+visitante consultar seis produtos, visualizar detalhes, montar um
 carrinho e avançar para um checkout com feedback claro do fluxo de
 pagamento.
 
@@ -18,9 +18,9 @@ O usuário precisa conseguir entender rapidamente o catálogo, selecionar
 um produto, revisar os itens e concluir o fluxo demonstrativo sem
 confusão ou perda do carrinho durante a navegação.
 
-A Neo Store oferece: - Catálogo reduzido com cinco produtos. - Página
+A Neo Store oferece: - Catálogo reduzido com seis produtos. - Página
 individual de produto. - Carrinho compartilhado entre páginas. -
-Checkout com resumo e validação. - Integração de staging segura ou fluxo
+Checkout com resumo e validação. - Fluxo de pagamento
 mock explicitamente identificado.
 
 ## 3. Objetivos
@@ -37,7 +37,7 @@ mock explicitamente identificado.
 ### Indicadores de conclusão
 
 - As três rotas principais funcionam.
-- Os cinco produtos são apresentados corretamente.
+- Os seis produtos são apresentados corretamente.
 - O carrinho atualiza quantidades e totais.
 - O checkout valida os dados antes de iniciar o pagamento.
 - Todos os estados de pagamento previstos possuem feedback.
@@ -60,7 +60,7 @@ localizar requisitos, testes, limitações e instruções de execução.
 
 ### Incluído
 
-- Home com cinco produtos.
+- Home com seis produtos, com aviso de esgotado.
 - Detalhe de produto por slug.
 - Adicionar ao carrinho.
 - Atualizar quantidade.
@@ -69,14 +69,15 @@ localizar requisitos, testes, limitações e instruções de execução.
 - Persistir carrinho no `localStorage`.
 - Checkout com dados estritamente necessários.
 - Validação e feedback.
-- Estados `idle`, `loading`, `initiated`, `success`, `cancelled` e
-  `failed`.
+- Estados `idle`, `loading`, `initiated`, `pending`, `success`,
+  `cancelled` e `failed`.
+- Pix, cartão e boleto simulados.
 - Adaptador de pagamento com contrato comum.
 - Layout responsivo e acessível.
 
 ### Fora de escopo
 
-- Cadastro/login.
+- Cadastro/login (a identificação do checkout não cria conta).
 - Back-end próprio.
 - Banco de dados.
 - Painel administrativo.

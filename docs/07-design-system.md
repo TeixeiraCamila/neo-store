@@ -8,25 +8,59 @@ funcional, sem excesso de decoração.
 
 ## 2. Tokens de cor
 
+Todos os tokens ficam em `src/styles/design-tokens.css`:
+
 ``` css
 :root {
-  --color-bg: #FFFDF7;
-  --color-surface: #FFFFFF;
-  --color-ink: #000000;
+  /* Colors */
+  --nb-bg: #fffdf7;
+  --nb-surface: #ffffff;
+  --nb-ink: #000000;
 
-  --color-primary: #FFDE59;
-  --color-secondary: #FF5757;
-  --color-accent: #5CE1E6;
-  --color-success: #7ED957;
-  --color-purple: #CB6CE6;
+  --nb-primary: #f5c84c;
+  --nb-secondary: #ff5757;
+  --nb-accent: #5ce1e6;
+  --nb-success: #7ed957;
+  --nb-purple: #cb6ce6;
 
-  --color-text-muted: #555555;
-  --color-disabled: #E5E5E5;
+  /* Borders */
+  --nb-border-sm: 2px solid var(--nb-ink);
+  --nb-border-md: 3px solid var(--nb-ink);
+  --nb-border-lg: 4px solid var(--nb-ink);
+
+  /* Radius */
+  --nb-radius-sm: 4px;
+  --nb-radius-pill: 9999px;
+
+  /* Shadows */
+  --nb-shadow-sm: 3px 3px 0 var(--nb-ink);
+  --nb-shadow-md: 5px 5px 0 var(--nb-ink);
+  --nb-shadow-lg: 8px 8px 0 var(--nb-ink);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: monospace;
+
+  --text-display: 3.5rem;
+  --text-h1: 2.25rem;
+  --text-h2: 1.5rem;
+  --text-body: 1rem;
+  --text-label: 0.75rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
 }
 ```
 
-Contraste de texto deve ser verificado, especialmente em labels e botões
-coloridos. Não usar cor como único meio de comunicar estado.
+Não usar cor como único meio de comunicar estado.
 
 ## 3. Tipografia
 
@@ -65,20 +99,7 @@ entre cards: 16px mobile; 24px desktop. - Botão: 12px 20px. - Input:
 
 ## 5. Bordas, raios e sombras
 
-``` css
-:root {
-  --border-sm: 2px solid var(--color-ink);
-  --border-md: 3px solid var(--color-ink);
-  --border-lg: 4px solid var(--color-ink);
-
-  --radius-sm: 4px;
-  --radius-md: 8px;
-
-  --shadow-sm: 3px 3px 0 var(--color-ink);
-  --shadow-md: 5px 5px 0 var(--color-ink);
-  --shadow-lg: 8px 8px 0 var(--color-ink);
-}
-```
+Ver os tokens `--nb-border-*`, `--nb-radius-*` e `--nb-shadow-*` acima.
 
 ## 6. Componentes
 
@@ -90,34 +111,23 @@ entre cards: 16px mobile; 24px desktop. - Botão: 12px 20px. - Input:
     acessível.
 -   Alt descritivo para imagem.
 
-### BaseButton
+### Botões e campos
 
-Variantes: primary, secondary, outline, danger. Estados: default, hover,
-focus-visible, active, disabled, loading. Alvo de toque recomendado:
-pelo menos 44 × 44px.
-
-### BaseInput
-
--   Label visível.
--   Texto de ajuda/erro associado.
--   Borda forte e foco evidente.
--   Erro não deve depender apenas da cor.
+Label visível, erro em texto, foco evidente e alvo de toque confortável.
 
 ### CartItem
 
 -   Nome, preço unitário, quantidade, subtotal e remover.
 -   Controles acessíveis e com rótulos claros.
 
-### PaymentStatus
+### Resultado do pagamento
 
--   Ícone e texto, não apenas cor.
--   Mensagem específica para pendente, aprovado, cancelado e falha.
--   Aviso explícito quando simulado.
+Título e mensagem em texto, não apenas cor, com aviso de simulação.
 
 ## 7. Layout mobile first
 
-Breakpoints de referência: - Base: 320--767px. - Tablet:
-768px--1023px. - Desktop: 1024px ou mais.
+O checkout parte do celular e amplia em `48rem`. Outras telas também
+usam `max-width` para ajustes.
 
 ### Home
 

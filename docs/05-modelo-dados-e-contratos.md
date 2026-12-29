@@ -4,17 +4,18 @@
 
 ``` ts
 export interface Product {
-  id: string;
+  id: number;
   slug: string;
   name: string;
   description: string;
   price: number;
   image: string;
   category: string;
+  available: boolean;
 }
 ```
 
-O catálogo deve conter cinco registros. Preços são números em BRL e
+O catálogo deve conter seis registros. Preços são números em BRL e
 devem ser formatados na apresentação com
 `Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })`.
 
@@ -22,7 +23,7 @@ devem ser formatados na apresentação com
 
 ``` ts
 export interface CartItem {
-  productId: Product['id'];
+  productSlug: string;
   quantity: number;
 }
 ```
@@ -49,69 +50,56 @@ export type PaymentStatus =
   | 'idle'
   | 'loading'
   | 'initiated'
+  | 'pending'
   | 'success'
   | 'cancelled'
-  | 'failed';
+  | 'failed'
 
-export type GatewayPaymentStatus =
-  | 'pending'
-  | 'approved'
-  | 'declined'
-  | 'failed';
+export type PaymentMethod = 'pix' | 'card' | 'boleto'
+
+export interface CardDetails {
+  number: string
+  holder: string
+  expiry: string
+  cvv: string
+}
 
 export interface PaymentRequest {
-  amount: number;
-  currency: 'BRL';
-  method: string;
-  reference: string;
-  description?: string;
-  name?: string;
-  email?: string;
+  amount: number
+  currency: 'BRL'
+  method: PaymentMethod
+  reference: string
+  name: string
+  email: string
+  cpf: string
+  card?: CardDetails
 }
 
 export interface PaymentResult {
-  status: PaymentStatus;
-  gatewayStatus?: GatewayPaymentStatus;
-  transactionId?: string;
-  message?: string;
-  environment?: 'staging';
-  simulated: boolean;
+  status: PaymentStatus
+  transactionId?: string
+  message?: string
+  simulated: boolean
+}
+
+export interface PaymentAdapter {
+  createPayment(request: PaymentRequest): Promise<PaymentResult>
+  confirmPayment(transactionId: string): Promise<PaymentResult>
 }
 ```
 
-O campo `simulated` é obrigatório para evitar ambiguidade na interface.
-Não interpretar `pending` como `success`.
+`simulated` é obrigatório. `pending` não é `success`.
 
 ## 5. Contrato do serviço
 
-``` ts
-export interface PaymentAdapter {
-  createPayment(request: PaymentRequest): Promise<PaymentResult>;
-}
-```
-
-A implementação escolhida deve cumprir esse contrato. A UI chama o
-serviço e não deve importar diretamente o adaptador concreto.
+A UI usa `getPaymentService()`, que devolve um `PaymentAdapter`.
 
 ## 6. Persistência
 
-Chave sugerida:
-
-``` text
-neo-store:cart:v1
-```
-
-Exemplo de valor persistido:
+Chave: `neo-store-cart`
 
 ``` json
-{
-  "items": [
-    {
-      "productId": "product-001",
-      "quantity": 2
-    }
-  ]
-}
+[{ "productSlug": "camera-instantanea-retro-pop", "quantity": 2 }]
 ```
 
 Regras: - Validar estrutura ao ler. - Descartar produtos inexistentes. -
@@ -129,9 +117,5 @@ convertidos para reais apenas na integração/apresentação. Se optar por
 
 ## 8. Dados de checkout
 
-Coletar somente campos exigidos pelo fluxo confirmado da gateway. Não
-definir CPF, telefone ou endereço como obrigatórios sem necessidade
-documentada.
-
-O contrato do formulário deve ser criado depois da decisão de
-integração, para não coletar dados sem finalidade.
+Nome, e-mail e CPF; no cartão, número, nome, validade e CVV. Ficam só
+em memória: não são persistidos nem enviados a nenhum servidor.

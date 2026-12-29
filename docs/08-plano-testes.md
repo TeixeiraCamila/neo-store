@@ -15,53 +15,29 @@ acessibilidade essencial e tratamento do fluxo de pagamento.
 -   **Segurança:** inspeção do bundle e repositório para garantir
     ausência de segredos.
 
-## 3. Cenários unitários
+## 3. Testes automatizados
 
-### Catálogo
+| Arquivo                  | Cobre                                             |
+| ------------------------ | ------------------------------------------------- |
+| `validation.spec.ts`     | E-mail, CPF, cartão, validade e CVV               |
+| `usePaymentFlow.spec.ts` | Estados do mock, cancelamento e reinício          |
+| `CheckoutView.spec.ts`   | Jornada do checkout e dados não persistidos       |
+| `App.spec.ts`            | Montagem da aplicação                             |
 
--   Retorna cinco produtos.
--   Busca por slug válido retorna produto correto.
--   Slug inválido retorna `undefined`/resultado ausente.
+## 4. Lacunas
 
-### Carrinho
-
--   Adicionar novo produto cria item com quantidade 1.
--   Adicionar produto existente incrementa quantidade.
--   Incrementar altera quantidade corretamente.
--   Decrementar não permite valor menor que 1.
--   Remover elimina o item.
--   Subtotal multiplica preço por quantidade.
--   Total soma os subtotais.
--   Restaurar storage inválido não quebra a aplicação.
--   Produtos removidos do catálogo são descartados ao restaurar.
-
-### Pagamento
-
--   `pending` mapeia para `initiated`.
--   `approved` mapeia para `success`.
--   `declined` e `failed` mapeiam para `failed`.
--   Erro de rede não vira `cancelled`.
--   Resultado simulado mantém `simulated: true`.
-
-## 4. Cenários de componentes
-
--   ProductCard mostra nome, preço e imagem.
--   CTA de adicionar fornece feedback.
--   CartItem apresenta controles com nomes acessíveis.
--   Checkout mostra erro junto ao campo inválido.
--   Botão fica desabilitado durante `loading`.
--   PaymentStatus apresenta texto de simulação quando aplicável.
+Carrinho e catálogo não têm testes próprios; são verificados manualmente.
 
 ## 5. Fluxos de ponta a ponta manuais
 
-1.  Abrir Home e confirmar cinco produtos.
+1.  Abrir Home e confirmar seis produtos.
 2.  Abrir detalhe de um produto.
 3.  Adicionar ao carrinho.
 4.  Voltar à Home e adicionar outro.
 5.  Abrir checkout.
 6.  Alterar quantidade e confirmar total.
 7.  Enviar formulário inválido e verificar mensagens.
-8.  Enviar formulário válido.
+8.  Preencher dados válidos, escolher o método e iniciar.
 9.  Verificar estado de carregamento e bloqueio de duplo envio.
 10. Verificar resultado mock ou staging e aviso de simulação.
 
@@ -87,10 +63,9 @@ acessibilidade essencial e tratamento do fluxo de pagamento.
 
 ## 8. Comandos
 
-Ajustar aos scripts reais do `package.json`:
-
 ``` bash
-npm run test:unit
+npm run test:unit -- --run
+npm run type-check
 npm run lint
 npm run build
 ```

@@ -4,7 +4,7 @@
 
 | ID    | Requisito              | Critério de aceite                                                                      |
 | :---- | :--------------------- | :-------------------------------------------------------------------------------------- |
-| RF-01 | Exibir catálogo        | Home apresenta exatamente cinco produtos com imagem, nome e preço.                      |
+| RF-01 | Exibir catálogo        | Home apresenta seis produtos com imagem, nome e preço.                      |
 | RF-02 | Abrir detalhe          | Selecionar um card abre `/produto/:slug` com os dados do produto correto.               |
 | RF-03 | Produto inexistente    | Slug inválido apresenta estado de não encontrado e caminho de retorno à loja.           |
 | RF-04 | Adicionar ao carrinho  | Ação adiciona o produto ou incrementa sua quantidade, sem criar duplicatas indevidas.   |
@@ -13,11 +13,13 @@
 | RF-07 | Calcular total         | Subtotal e total são calculados a partir de preço e quantidade.                         |
 | RF-08 | Persistir carrinho     | Ao recarregar a página, os itens do carrinho são restaurados.                           |
 | RF-09 | Checkout               | Checkout apresenta resumo atualizado e formulário necessário ao fluxo escolhido.        |
-| RF-10 | Validar formulário     | Dados inválidos impedem o início do pagamento e exibem mensagens associadas aos campos. |
+| RF-10 | Validar formulário     | Nome, e-mail e CPF (e os dados do cartão, quando escolhido) são validados antes do envio. |
 | RF-11 | Evitar envio duplicado | Durante `loading`, novo envio é bloqueado.                                              |
-| RF-12 | Exibir estados         | Interface distingue `loading`, `initiated`, `success`, `cancelled` e `failed`.          |
+| RF-12 | Exibir estados         | Interface distingue `loading`, `initiated`, `pending`, `success`, `cancelled` e `failed`. |
 | RF-13 | Sinalizar simulação    | Todo resultado mock ou staging simulado informa que não é pagamento real.               |
 | RF-14 | Carrinho vazio         | Checkout impede iniciar pagamento e oferece retorno ao catálogo.                        |
+| RF-15 | Escolher método        | Pix, cartão e boleto aparecem após a identificação válida.                              |
+| RF-16 | Produto esgotado       | Página do produto mostra o aviso e desativa a compra.                                   |
 
 ## 2. Requisitos não funcionais
 

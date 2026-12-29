@@ -2,7 +2,7 @@
 
 ## 1. Estratégia
 
-Implementar em incrementos pequenos, garantindo que cada fase gere uma
+Plano usado como guia; o resultado está no histórico do Git. Implementar em incrementos pequenos, garantindo que cada fase gere uma
 parte executável. Priorizar primeiro a viabilidade da gateway e depois a
 experiência principal da loja.
 
@@ -27,11 +27,11 @@ Critério de saída: aplicação inicia, navegação funciona e build passa.
 
 ### Fase 2 --- Catálogo e detalhe
 
-Entregáveis: - Modelo `Product`. - Arquivo com cinco produtos. -
+Entregáveis: - Modelo `Product`. - Arquivo com seis produtos. -
 ProductCard. - Home. - Detalhe por slug. - Estado de produto não
 encontrado.
 
-Critério de saída: os cinco produtos aparecem e cada detalhe apresenta o
+Critério de saída: os seis produtos aparecem e cada detalhe apresenta o
 produto correto.
 
 ### Fase 3 --- Carrinho
@@ -52,7 +52,7 @@ Critério de saída: dados inválidos não iniciam pagamento.
 ### Fase 5 --- Pagamento
 
 Entregáveis: - Contrato `PaymentAdapter`. - Serviço de pagamento. -
-Adaptador Juntos Se Faz autorizado ou mock. - Normalização de status. -
+Adaptador mock. - Normalização de status. -
 Tratamento de erros. - Aviso de staging/simulação.
 
 Critério de saída: fluxo completo demonstrável e honesto.
@@ -60,8 +60,7 @@ Critério de saída: fluxo completo demonstrável e honesto.
 ### Fase 6 --- Qualidade e entrega
 
 Entregáveis: - Testes. - Revisão de responsividade e acessibilidade. -
-README final. - Verificação de segurança. - Deploy gratuito, se
-viável. - Revisão de histórico Git.
+README final. - Verificação de segurança. - Deploy na Vercel. - Revisão de histórico Git.
 
 Critério de saída: checklist de entrega concluído.
 
@@ -86,10 +85,6 @@ docs: document architecture and payment limitations
 docs: add setup and usage instructions
 ```
 
-Se integração oficial browser-side for confirmada, substituir o commit
-do mock por uma mensagem que descreva a integração efetivamente
-implementada.
-
 ## 4. Definition of Done
 
 Uma tarefa está concluída quando: - atende ao critério de aceite; -
@@ -112,7 +107,7 @@ documentação é atualizada quando uma decisão muda.
                                                   suporte antes de
                                                   codificar
 
-  Escopo crescer          Atraso                  Manter cinco produtos e
+  Escopo crescer          Atraso                  Manter seis produtos e
                                                   fluxo mínimo
 
   Persistência inválida   Erro ao carregar        Validar JSON e
