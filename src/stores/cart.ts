@@ -43,6 +43,7 @@ export const useCartStore = defineStore('cart', {
         return [
           {
             ...product,
+            productSlug: product.slug,
             quantity: item.quantity,
             subtotal: product.price * item.quantity,
           },
