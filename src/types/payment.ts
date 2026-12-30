@@ -1,11 +1,5 @@
 export type PaymentStatus =
-  | 'idle'
-  | 'loading'
-  | 'initiated'
-  | 'pending'
-  | 'success'
-  | 'cancelled'
-  | 'failed'
+  'idle' | 'loading' | 'initiated' | 'pending' | 'success' | 'cancelled' | 'failed'
 
 export type PaymentMethod = 'pix' | 'card' | 'boleto'
 

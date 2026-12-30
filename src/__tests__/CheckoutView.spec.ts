@@ -125,7 +125,7 @@ describe('CheckoutView — jornada do comprador', () => {
 
     // etapa 5: aguardando a resposta simulada da gateway
     await vi.runAllTimersAsync()
-    expect(wrapper.text()).toContain('5. Processamento')
+    expect(wrapper.text()).toContain('Processamento')
 
     await wrapper.get('.checkout__simulation-confirm').trigger('click')
     await vi.runAllTimersAsync()

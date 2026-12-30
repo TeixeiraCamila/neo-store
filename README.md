@@ -114,7 +114,7 @@ A finalidade foi acelerar a implementação e a revisão dentro do prazo.
 
 **Como revisei e testei:** executei os testes automatizados (21 passando), corrigi as falhas encontradas e revisei o código antes de aceitá-lo. Também rodei `type-check`, `lint` e `build`.
 
-**Resultado da verificação de código morto:** encontrei CSS sem uso em `App.vue`, `CartSummary.vue` e `CheckoutView.vue`. Não encontrei funções JavaScript sem uso.
+**Resultado da verificação de código morto:** encontrei e removi CSS sem uso `App.vue`, `CartSummary.vue` e `CheckoutView.vue`. Não encontrei funções JavaScript sem uso.
 
 **Funcionalidades e trechos desenvolvidos com auxílio de IA, e a finalidade:** estrutura das telas e dos componentes; o fluxo completo de checkout (identificação, escolha de método, processamento e os quatro resultados); as regras de validação (CPF com dígitos verificadores, cartão com Luhn, validade e e-mail); os 21 testes automatizados; os ajustes de SEO e do favicon; e a redação deste README. A finalidade foi acelerar a implementação e a revisão de código, com o objetivo de entregar a experiência completa dentro do prazo.
 
